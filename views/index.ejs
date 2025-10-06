@@ -1,0 +1,62 @@
+<%- include("partials/header.ejs") %>
+	<%- include("partials/components/navbar.ejs") %>
+		<%- include("partials/components/hero.ejs") %>
+			<section id="listbook" class="grid grid-cols-1 md:grid-cols-3 p-8 my-12 gap-3">
+				<% if (books.length> 0) { %>
+					<% books.forEach(book=> { %>
+						<div class="card bg-base-300 shadow-sm">
+							<figure class="px-10 pt-10">
+								<img src="<%= book.cover_url%>" alt="Book<%=book.id%>>"
+									class="rounded-xl object-center object-fit" />
+							</figure>
+							<div class="card-body items-center text-center">
+								<h2 id="book<%=book.id%>" class="card-title">
+									<%=book.book_title%>
+										<button onclick="handleEdit('<%=book.id%>')">
+											<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+												stroke-width="1.5" stroke="currentColor" class="size-5">
+												<path stroke-linecap="round" stroke-linejoin="round"
+													d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
+											</svg>
+										</button>
+								</h2>
+								<form action="/edit" method="post" class="flex">
+									<input id="edit<%=book.id%>" type="text" value="<%=book.book_title%>"
+										class="input card-title hidden" name="book_title">
+									<input type="text" value="<%=book.id%>" name="id" hidden="true">
+									<button id="btnedit<%=book.id%>" class="px-2 py-2 hover:cursor-pointer hidden"
+										onclick="this.form.submit()"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
+											viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+											<path stroke-linecap="round" stroke-linejoin="round"
+												d="m4.5 12.75 6 6 9-13.5" />
+										</svg>
+									</button>
+									<button type="button" id="btnclose<%=book.id%>" class="px-2 py-2 hover:cursor-pointer hidden"
+										onclick="handleEdit('<%=book.id%>')"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
+											viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+											<path stroke-linecap="round" stroke-linejoin="round"
+												d="M6 18 18 6M6 6l12 12" />
+										</svg>
+
+									</button>
+								</form>
+								Author : <div class="badge badge-neutral">
+									<%= book.author%>
+								</div>
+							</div>
+							<div class="action space-y-2 mb-2 flex gap-3 justify-center">
+								<form action="/delete" method="post" class="">
+									<input type="text" name="id" value="<%=book.id%>" hidden="true">
+									<button onclick="this.form.submit()" class="btn btn-error">Delete</button>
+								</form>
+							</div>
+						</div>
+						<% }) %>
+							<% } else { %>
+								<div></div>
+								<div role="alert" class="alert alert-info justify-center shadow-lg">
+									<span class="font-semibold">Maaf belum ada buku yang saya baca.</span>
+								</div>
+								<% }%>
+			</section>
+			<%- include("partials/footer.ejs") %>

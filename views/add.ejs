@@ -1,0 +1,12 @@
+<%- include("partials/header.ejs") %>
+	<%- include("partials/components/navbar.ejs") %>
+		<div class="flex justify-center items-center min-h-screen">
+			<div class="wrapper max-w-full">
+				<form action="/create" method="post">
+					<label for="bookname" class="font-semibold">Nama Buku Anda :</label>
+					<input id="bookname" type="text" placeholder="Nama buku..." class="input input-neutral" name="book_title"/>
+					<button type="submit" class="btn btn-neutral">Submit</button>
+				</form>
+			</div>
+		</div>
+		<%- include("partials/footer.ejs") %>
